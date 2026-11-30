@@ -19,4 +19,6 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'destroy'])
         ->name('logout');
+
+    require __DIR__ . '/products.php';
 });
