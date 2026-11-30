@@ -21,4 +21,6 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
         ->name('logout');
 
     require __DIR__ . '/products.php';
+    require __DIR__ . '/customers.php';
+
 });
