@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard')->name('home');
@@ -16,6 +17,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::view('/dashboard', 'dashboard')
         ->name('dashboard');
+
+    Route::resource('staff', StaffController::class)
+    ->parameters(['staff' => 'user'])
+    ->except('show');
 
     Route::post('/logout', [AuthController::class, 'destroy'])
         ->name('logout');
