@@ -2,7 +2,7 @@
 
 @section('title', 'Products')
 
-@section('content')
+@section('product-content')
     <div class="toolbar">
         <div>
             <h1>Chocolate Products</h1>

@@ -2,7 +2,7 @@
 
 @section('title', $product->exists ? 'Edit Product' : 'Add Product')
 
-@section('content')
+@section('product-content')
     <h1>{{ $product->exists ? 'Edit Product' : 'Add Product' }}</h1>
 
     <p>Enter the chocolate's name, selling price, and available stock.</p>
