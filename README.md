@@ -1,59 +1,307 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ChocoHaven
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## IT0049 Web System Technologies — Final Project
 
-## About Laravel
+ChocoHaven is a Laravel-based Point-of-Sale system for a chocolate shop. It provides staff authentication, product and inventory management, customer records, staff account management, sales recording, and transaction history.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Each sale records one chocolate product, its quantity, an optional customer, the staff member who processed it, the total price, and the transaction date.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Group Members
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Leann Marie Querubin
+- Kobe Gabrielle Cadorna
+- John Laurence Ventura
+- Mark David Paynor
+- Neil Francis Floro
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Authentication
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Username and password login
+- Hashed passwords
+- Protected management pages
+- Login attempt limiting
+- Logout with session invalidation
 
-## Laravel Sponsors
+### Chocolate Product Management
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Add, view, and edit chocolate products
+- Maintain prices and stock quantities
+- Upload and display product images
+- Archive products
 
-### Premium Partners
+### Customer Management
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- Add, view, edit, and delete customer records
+- Store full names, email addresses, and optional phone numbers
+- Associate customers with sales transactions
 
-## Contributing
+### Staff Management
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Add, view, edit, and soft-delete staff accounts
+- Validate unique usernames
+- Update passwords and profile photos
+- Preserve existing passwords and avatars when replacement fields are blank
+- Prepare avatars as 256 × 256 PNG images
+- Prevent deletion of the currently signed-in account
 
-## Code of Conduct
+### Sales and Inventory
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Select a chocolate product and quantity
+- Select a customer or record a walk-in purchase
+- Calculate totals using the stored product price
+- Automatically record the logged-in staff member
+- Deduct stock when a sale is recorded
+- Validate available stock before completing a transaction
+- Save the sale and stock deduction within one database transaction
 
-## Security Vulnerabilities
+### Sales History
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Display the product, customer, staff member, quantity, total, and date
+- Show recent transactions first
+- Paginate transaction records
+- Display dates in Philippine time
+- Retain access to related soft-deleted records through model relationships
 
-## License
+## Technology Stack
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Component | Technology |
+| --- | --- |
+| Framework | Laravel 12 |
+| Backend | PHP 8.2+ |
+| Frontend | Blade, HTML, CSS, and JavaScript |
+| Database | MySQL / MariaDB |
+| Data access | Eloquent ORM |
+| Avatar processing | PHP GD |
+| Dependency management | Composer |
+| Version control | Git and GitHub |
+
+## Requirements
+
+- PHP 8.2 or newer with Laravel's required extensions
+- PHP PDO MySQL extension
+- PHP GD extension
+- Composer 2.x
+- MySQL or MariaDB
+- Git
+- XAMPP or an equivalent local development environment
+
+## Local Installation
+
+These instructions assume a fresh clone using Windows PowerShell.
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/LeannQ21/ChocoHaven.git
+cd ChocoHaven
+```
+
+### 2. Install PHP dependencies
+
+```powershell
+composer install
+```
+
+### 3. Configure the environment
+
+Create the environment file and generate the application key:
+
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
+
+### 4. Create the database
+
+Start MySQL using the XAMPP Control Panel.
+
+If using phpMyAdmin, start Apache as well and open:
+
+```text
+http://localhost/phpmyadmin
+```
+
+Create a database named `chocohaven` with the `utf8mb4_unicode_ci` collation.
+
+### 5. Update the database settings
+
+Configure these values in `.env`:
+
+```dotenv
+APP_NAME=ChocoHaven
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=chocohaven
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Use the database credentials configured on your computer.
+
+Clear the configuration cache:
+
+```powershell
+php artisan config:clear
+```
+
+### 6. Create the tables and sample data
+
+```powershell
+php artisan migrate
+php artisan db:seed
+```
+
+The seeder adds sample chocolates and customers. Existing matching records are preserved when the seeder is rerun.
+
+### 7. Create the initial staff account
+
+```powershell
+php artisan staff:create
+```
+
+Enter a unique username, full name, and password when prompted.
+
+Passwords must contain between 12 and 72 characters. Password input is hidden while typing, and passwords are hashed before storage.
+
+### 8. Enable uploaded-image access
+
+```powershell
+php artisan storage:link
+```
+
+Check that GD is enabled:
+
+```powershell
+php -r "echo extension_loaded('gd') ? 'GD enabled' : 'GD missing';"
+```
+
+### 9. Run the application
+
+```powershell
+php artisan serve
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000/login
+```
+
+Sign in using the staff account you created.
+
+### Optional frontend asset build
+
+If your checkout uses Vite-managed assets, install Node.js/npm and run:
+
+```powershell
+npm install
+npm run build
+```
+
+## Main Pages
+
+| URL | Purpose |
+| --- | --- |
+| `/login` | Staff login |
+| `/dashboard` | Dashboard |
+| `/products` | Chocolate product management |
+| `/customers` | Customer management |
+| `/staff` | Staff account management |
+| `/sales/create` | Record a sale |
+| `/sales` | Sales history |
+
+Management pages require a signed-in staff account.
+
+## Database Structure
+
+| Table | Purpose |
+| --- | --- |
+| `products` | Chocolate names, prices, stock quantities, and image paths |
+| `customers` | Customer names and contact information |
+| `users` | Staff usernames, full names, hashed passwords, and avatar paths |
+| `sales` | Product, optional customer, seller, quantity, total, and date |
+
+### Relationships
+
+- `sales.product_id` references `products.id`.
+- `sales.customer_id` optionally references `customers.id`.
+- `sales.sold_by` references `users.id`.
+
+Laravel migrations define the database schema.
+
+## Recording a Sale
+
+1. Sign in with a staff account.
+2. Open **Record Sale**.
+3. Select a chocolate product.
+4. Select a customer or choose **Walk-in customer**.
+5. Enter a positive whole-number quantity.
+6. Review the displayed total.
+7. Submit the sale.
+8. Check the transaction in **Sales History**.
+9. Verify the updated stock on the Chocolates page.
+
+The server calculates the final total using the stored product price. The sale record and inventory deduction are processed together in a database transaction.
+
+## Validation and Image Handling
+
+- Required fields and numeric values are validated.
+- Staff usernames must be unique.
+- Forms include CSRF protection.
+- Staff avatars accept JPG, PNG, and WebP files up to 2 MB and 4096 × 4096 pixels.
+- Avatars are cropped and saved as square PNG images with generated filenames.
+- Leaving replacement password and avatar fields blank preserves their existing values.
+- Staff accounts use soft deletion to preserve historical references.
+
+## Testing
+
+Run the available automated tests:
+
+```powershell
+php artisan test
+```
+
+### Manual Verification
+
+Check the following workflows:
+
+- Login, logout, and access to protected pages
+- Product creation, editing, image uploads, and archiving
+- Customer creation, editing, and deletion
+- Staff creation, editing, avatar uploads, and deletion
+- Password and avatar preservation during staff updates
+- Sales with named customers and walk-in customers
+- Correct transaction totals and stock deductions
+- Rejection of quantities exceeding available stock
+- Accurate sales history and historical record references
+
+### Two-Tab Stock Test
+
+Use a test chocolate priced at PHP 50.00 with five units in stock.
+
+1. Open Record Sale in two tabs.
+2. Select the chocolate and enter three units in both tabs.
+3. Submit the first tab.
+4. Submit the second tab without refreshing it.
+
+Expected results:
+
+- The first sale totals PHP 150.00.
+- Stock decreases to two units.
+- The second sale is rejected.
+- Stock remains at two units.
+- Only one new successful transaction appears in Sales History.
+
+## Repository
+
+[ChocoHaven on GitHub](https://github.com/LeannQ21/ChocoHaven)
+
+## Hosting Link:
+- http://chocohaven-pos.infinityfreeapp.com
